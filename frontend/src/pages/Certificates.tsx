@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import "./Certificates.css";
+import "./Home.css";
+import "./Page.css";
 
 interface Certificate {
   id: string;
@@ -173,109 +174,62 @@ const Certificates: React.FC = () => {
       ? certificates
       : certificates.filter((cert) => cert.category === selectedCategory);
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "computer-science":
-        return "🧮";
-      case "cloud":
-        return "☁️";
-      case "web":
-        return "🌐";
-      case "programming":
-        return "💻";
-      case "ai-ml":
-        return "🤖";
-      case "database":
-        return "🗄️";
-      case "devops":
-        return "⚙️";
-      case "design":
-        return "🎨";
-      default:
-        return "📜";
-    }
-  };
+  const categoryName = (id: string) =>
+    categories.find((c) => c.id === id)?.name ?? id;
 
   return (
-    <div className="certificates-page">
-      <div className="page-container">
-        <div className="page-header">
-          <h1 className="page-title">Certificates</h1>
-          <p className="page-subtitle">
-            Professional certifications and achievements in various technologies
-            and skills
-          </p>
-        </div>
+    <div className="pf">
+      <div className="pf-wrap pf-page">
+        <div className="pf-label">Certificates</div>
+        <h1>Courses and credentials.</h1>
+        <p className="pf-lead">
+          Professional certifications and training across technologies and
+          skills.
+        </p>
 
-        {/* Category Filter */}
-        <div className="category-filter">
+        <div className="pf-filters">
           {categories.map((category) => (
             <button
               key={category.id}
-              className={`category-btn ${
-                selectedCategory === category.id ? "active" : ""
-              }`}
+              aria-pressed={selectedCategory === category.id}
               onClick={() => setSelectedCategory(category.id)}
             >
-              <span className="category-icon">
-                {getCategoryIcon(category.id)}
-              </span>
-              <span className="category-name">{category.name}</span>
-              <span className="category-count">({category.count})</span>
+              {category.name} ({category.count})
             </button>
           ))}
         </div>
 
-        {/* Certificates Grid */}
-        <div className="certificates-grid">
+        <div className="pf-certs">
           {filteredCertificates.map((certificate) => (
-            <div key={certificate.id} className="certificate-card">
-              <div className="certificate-header">
-                <span className="certificate-icon">
-                  {getCategoryIcon(certificate.category)}
-                </span>
-                <div className="certificate-info">
-                  <h3 className="certificate-name">{certificate.name}</h3>
-                  <p className="certificate-description">
-                    {certificate.description}
-                  </p>
-                </div>
+            <article key={certificate.id} className="pf-card">
+              <div className="pf-label">
+                {categoryName(certificate.category)}
               </div>
+              <h3>{certificate.name}</h3>
+              <p>{certificate.description}</p>
 
               {certificate.filename && (
                 <>
-                  {/* Embedded PDF Viewer */}
-                  <div className="pdf-viewer-container">
-                    <iframe
-                      src={`/pdf/${certificate.filename}#toolbar=0&navpanes=0&scrollbar=0`}
-                      title={certificate.name}
-                      className="pdf-iframe"
-                      width="100%"
-                      height="400"
-                    />
-                  </div>
-
-                  {/* Download Button Only */}
-                  <div className="certificate-actions">
-                    <a
-                      href={`/pdf/${certificate.filename}`}
-                      download
-                      className="download-btn"
-                    >
-                      <span className="btn-icon">⬇️</span>
-                      Download PDF
-                    </a>
-                  </div>
+                  <iframe
+                    src={`/pdf/${certificate.filename}#toolbar=0&navpanes=0&scrollbar=0`}
+                    title={certificate.name}
+                    className="pf-pdf"
+                  />
+                  <a
+                    href={`/pdf/${certificate.filename}`}
+                    download
+                    className="pf-btn"
+                  >
+                    Download PDF
+                  </a>
                 </>
               )}
-            </div>
+            </article>
           ))}
         </div>
 
         {filteredCertificates.length === 0 && (
-          <div className="no-certificates">
-            <p>No certificates found in this category.</p>
-          </div>
+          <p>No certificates found in this category.</p>
         )}
       </div>
     </div>

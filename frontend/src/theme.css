@@ -48,3 +48,12 @@
   border: 2px solid var(--ink);
   box-shadow: 6px 6px 0 var(--ink);
 }
+
+/* Container and title sizing used by Projects and the demo pages */
+.page-container { max-width: 1200px; margin: 0 auto; padding: 8px 32px; }
+.page-title { font-size: 48px; font-weight: 900; margin: 0 0 16px; }
+
+@media (max-width: 768px) {
+  .page-container { padding: 0 16px; }
+  .page-title { font-size: 40px; }
+}

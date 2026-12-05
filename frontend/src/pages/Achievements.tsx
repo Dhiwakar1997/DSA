@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import "./Achievements.css";
+import React, { useEffect, useState } from "react";
+import "./Home.css";
+import "./Page.css";
 
 interface Achievement {
   id: string;
@@ -16,7 +17,7 @@ const Achievements: React.FC = () => {
   const achievements: Achievement[] = [
     {
       id: "1",
-      title: "🌟 Rookie of the Year 2025! 🌟",
+      title: "Rookie of the Year 2025",
       date: "January 2025",
       description: `I'm beyond thrilled and humbled to share that I was honored with the Rookie of the Year Award at Ekatram 2025, an incredible event hosted by Stryker!
 
@@ -35,7 +36,7 @@ Looking forward to contributing even more in the years to come and making an eve
     },
     {
       id: "3",
-      title: "🏆 Celebrating Techathon Victory! 🏆",
+      title: "Celebrating Techathon Victory",
       date: "December 2024",
       description: `I'm absolutely thrilled to announce that our team, "Team Gluon," emerged as the WINNER of the Techathon event at Stryker! 🚀💡
 
@@ -54,7 +55,7 @@ Team Gluon 🎉`,
     },
     {
       id: "2",
-      title: "🥉 Ideathon 2nd Runner-Up! 🚀",
+      title: "Ideathon 2nd Runner-Up",
       date: "November 2024",
       description: `I'm thrilled to share that I've secured the 2nd runner-up place in the recent Ideathon event at Stryker, the company I joined just two months ago as an intern. 🚀
 
@@ -70,7 +71,7 @@ This is just the beginning, and I can't wait to contribute more to Stryker's suc
     },
     {
       id: "4",
-      title: "✨ Celebrating a Remarkable Year! ✨",
+      title: "Celebrating a Remarkable Year",
       date: "December 2024",
       description: `As we close the chapter on 2024, I'm thrilled to reflect on a year filled with challenges, growth, and accomplishments. I'm incredibly honored to have been recognized with multiple Stryker Superstar for successfully completing impactful projects throughout the year.
 
@@ -84,109 +85,62 @@ Here's to setting even bigger goals for 2025 and continuing to make a positive i
     },
   ];
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "award":
-        return "🏆";
-      case "competition":
-        return "🥉";
-      case "victory":
-        return "🥇";
-      case "recognition":
-        return "👏";
-      case "milestone":
-        return "🎯";
-      case "achievement":
-        return "⭐";
-      default:
-        return "🌟";
-    }
-  };
-
-  const openImageModal = (imageSrc: string) => {
-    setSelectedImage(imageSrc);
-  };
-
-  const closeImageModal = () => {
-    setSelectedImage(null);
-  };
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedImage]);
 
   return (
-    <div className="achievements-page">
-      <div className="page-container">
-        <div className="page-header">
-          <h1 className="page-title">Achievements</h1>
-          <p className="page-subtitle">
-            Celebrating milestones, recognitions, and accomplishments in my
-            professional journey
-          </p>
-        </div>
+    <div className="pf">
+      <div className="pf-wrap pf-page">
+        <div className="pf-label">Achievements</div>
+        <h1>Moments worth keeping.</h1>
+        <p className="pf-lead">
+          Milestones, recognitions and accomplishments in my professional
+          journey.
+        </p>
 
-        {/* Achievements Grid */}
-        <div className="achievements-grid">
-          {achievements.map((achievement) => (
-            <div key={achievement.id} className="achievement-card">
-              <div className="achievement-header">
-                <span className="achievement-icon">
-                  {getCategoryIcon(achievement.category)}
-                </span>
-                <div className="achievement-info">
-                  <h2 className="achievement-title">{achievement.title}</h2>
-                  <p className="achievement-date">{achievement.date}</p>
-                </div>
-              </div>
-
-              <div className="achievement-description">
-                <p>{achievement.description}</p>
-              </div>
-
-              {/* Achievement Images */}
-              <div className="achievement-images">
-                <h3 className="images-title">Event Photos</h3>
-                <div className="images-grid">
-                  {achievement.images.map((image, index) => (
-                    <div key={index} className="image-container">
-                      <img
-                        src={image}
-                        alt={`Achievement ${index + 1}`}
-                        className="achievement-image"
-                        loading="lazy"
-                        onClick={() => openImageModal(image)}
-                        title="Click to view full size"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
+        {achievements.map((achievement) => (
+          <article key={achievement.id} className="pf-card pf-award">
+            <div className="pf-label">
+              {achievement.date} · {achievement.category}
             </div>
-          ))}
-        </div>
-
-        {achievements.length === 0 && (
-          <div className="no-achievements">
-            <p>No achievements to display yet.</p>
-          </div>
-        )}
-
-        {/* Image Modal */}
-        {selectedImage && (
-          <div className="image-modal-overlay" onClick={closeImageModal}>
-            <div
-              className="image-modal-content"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button className="modal-close-btn" onClick={closeImageModal}>
-                ✕
-              </button>
-              <img
-                src={selectedImage}
-                alt="Full size achievement"
-                className="modal-image"
-              />
+            <h2>{achievement.title}</h2>
+            <p className="pf-post">{achievement.description}</p>
+            <div className="pf-photos">
+              {achievement.images.map((image, index) => (
+                <button
+                  key={image}
+                  className="pf-shot"
+                  onClick={() => setSelectedImage(image)}
+                  aria-label={`View photo ${index + 1} of ${achievement.title}`}
+                >
+                  <img
+                    src={image}
+                    alt={`${achievement.title}, moment ${index + 1}`}
+                    loading="lazy"
+                  />
+                </button>
+              ))}
             </div>
-          </div>
-        )}
+          </article>
+        ))}
       </div>
+
+      {selectedImage && (
+        <div className="pf-modal" onClick={() => setSelectedImage(null)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <button className="pf-btn" onClick={() => setSelectedImage(null)}>
+              Close
+            </button>
+            <img src={selectedImage} alt="Full size achievement" />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
