@@ -11,24 +11,25 @@ const Home: React.FC = () => {
         <div className="hero-text">
           <h1 className="hero-name">Dhiwakar Nagarajan</h1>
           <p className="hero-subtitle">
-            Software Engineer | AI/ML Enthusiast | Data Structures & Algorithms
+            Senior Software Engineer | GenAI & Python Backends
           </p>
         </div>
       </div>
       <p className="hero-description">
-        Passionate Software Engineer with expertise in AI, Machine Learning, and
-        Data Engineering. Experienced in Python development, C# .Net
-        Development, and full-stack web development.
+        Senior Software Engineer with 5+ years across Python backends, data
+        engineering and automation, specializing in GenAI. I build retrieval
+        pipelines, agentic workflows and MCP integrations, and I'm building
+        Trussel, an IDE for design-first AI coding.
       </p>
 
       <div className="hero-buttons">
         <a
-          href="https://www.readmybook.online/"
+          href="https://dhiwakar1997.github.io/trussel-ide/"
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary"
         >
-          📖 Try ReadMyBook
+          Explore Trussel
         </a>
         <a
           href="https://github.com/Dhiwakar1997"
@@ -51,7 +52,7 @@ const Home: React.FC = () => {
           GitHub
         </a>
         <a
-          href="https://www.linkedin.com/in/dhiwakar-nagarajan-a41609109/"
+          href="https://www.linkedin.com/in/dhiwakar-nagarajan/"
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-secondary"
@@ -76,47 +77,54 @@ const Home: React.FC = () => {
         <h2 className="page-title">Skills & Expertise</h2>
         <div className="skills-grid">
           <div className="skill-category">
-            <h3>Programming Languages</h3>
+            <h3>GenAI & LLM</h3>
+            <div className="skill-tags">
+              <span className="skill-tag">RAG</span>
+              <span className="skill-tag">Agentic workflows</span>
+              <span className="skill-tag">MCP servers</span>
+              <span className="skill-tag">LangChain</span>
+              <span className="skill-tag">LangGraph</span>
+              <span className="skill-tag">Hybrid retrieval</span>
+              <span className="skill-tag">Reranking</span>
+              <span className="skill-tag">RAG evaluation</span>
+              <span className="skill-tag">LLM fine-tuning</span>
+            </div>
+          </div>
+
+          <div className="skill-category">
+            <h3>Backend & Data</h3>
             <div className="skill-tags">
               <span className="skill-tag">Python</span>
-              <span className="skill-tag">JavaScript</span>
-              <span className="skill-tag">C#</span>
-              <span className="skill-tag">SQL</span>
-              <span className="skill-tag">C</span>
-              <span className="skill-tag">C++</span>
-              <span className="skill-tag">HTML</span>
-              <span className="skill-tag">CSS</span>
-              <span className="skill-tag">SQL</span>
-            </div>
-          </div>
-
-          <div className="skill-category">
-            <h3>AI & Machine Learning</h3>
-            <div className="skill-tags">
-              <span className="skill-tag">Machine Learning</span>
-              <span className="skill-tag">Deep Learning</span>
-              <span className="skill-tag">Computer Vision</span>
-              <span className="skill-tag">NLP</span>
-            </div>
-          </div>
-
-          <div className="skill-category">
-            <h3>Technologies</h3>
-            <div className="skill-tags">
+              <span className="skill-tag">FastAPI</span>
               <span className="skill-tag">Flask</span>
-              <span className="skill-tag">.Net MAUI</span>
-              <span className="skill-tag">React</span>
-              <span className="skill-tag">Node.js</span>
-              <span className="skill-tag">Docker</span>
-              <span className="skill-tag">Git</span>
-              <span className="skill-tag">Kubernetes</span>
+              <span className="skill-tag">Django</span>
+              <span className="skill-tag">TypeScript</span>
+              <span className="skill-tag">C# / .NET</span>
+              <span className="skill-tag">MongoDB</span>
+              <span className="skill-tag">Neo4j</span>
+              <span className="skill-tag">PostgreSQL</span>
+              <span className="skill-tag">Snowflake</span>
+              <span className="skill-tag">PySpark</span>
+            </div>
+          </div>
+
+          <div className="skill-category">
+            <h3>Cloud, DevOps & Tools</h3>
+            <div className="skill-tags">
               <span className="skill-tag">Azure</span>
+              <span className="skill-tag">Docker</span>
+              <span className="skill-tag">Kubernetes</span>
+              <span className="skill-tag">Jenkins</span>
+              <span className="skill-tag">Git</span>
+              <span className="skill-tag">CI/CD</span>
+              <span className="skill-tag">React</span>
               <span className="skill-tag">UiPath</span>
+              <span className="skill-tag">Power Platform</span>
             </div>
           </div>
         </div>
 
-        {/* ReadMyBook Featured Project */}
+        {/* Trussel Featured Project */}
         <div className="featured-project-section">
           <span className="featured-badge">
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -127,86 +135,78 @@ const Home: React.FC = () => {
 
           <div className="app-showcase-header">
             <div className="app-icon-container">
-              <span className="app-icon">📖</span>
+              <span className="app-icon">🧩</span>
             </div>
             <div className="app-info">
-              <h3 className="app-title">ReadMyBook</h3>
+              <h3 className="app-title">Trussel</h3>
               <p className="app-tagline">
-                Your intelligent PDF companion — Read, Listen &amp; Learn
+                An IDE forked from VS Code for design-first AI coding
               </p>
               <p className="app-description">
-                A mobile PDF reader app that transforms how you interact with
-                books. Listen to any PDF with on-device TTS (completely free),
-                understand words in context, and ask questions to an AI chatbot
-                powered by RAG technology.
+                See your codebase as an architecture, design changes there, and
+                let coding agents implement them. Currently in beta.
               </p>
             </div>
           </div>
 
           <div className="app-features-grid">
             <div className="app-feature-card">
-              <span className="feature-icon">🎧</span>
-              <h4 className="feature-title">Audio Book</h4>
+              <span className="feature-icon">🗺️</span>
+              <h4 className="feature-title">Architecture Graph</h4>
               <p className="feature-description">
-                On-device TTS models for free audiobook experience. Control
-                playback speed and touch to play.
+                Reads a whole repository into a graph of modules, classes and calls, laid out as an architecture.
               </p>
             </div>
 
             <div className="app-feature-card">
-              <span className="feature-icon">📖</span>
-              <h4 className="feature-title">Dual Reading Views</h4>
+              <span className="feature-icon">✏️</span>
+              <h4 className="feature-title">Design First</h4>
               <p className="feature-description">
-                Classic PDF viewer or Modern infinite scroll view with TTS
-                integration and seamless reading.
+                Change the design in the architecture view before agents build it.
               </p>
             </div>
 
             <div className="app-feature-card">
               <span className="feature-icon">🤖</span>
-              <h4 className="feature-title">AI Chat</h4>
+              <h4 className="feature-title">Agent Ready</h4>
               <p className="feature-description">
-                RAG-powered chatbot to ask questions about your book content and
-                get intelligent answers.
+                Gives the graph to agents: Eda, Claude Code and Codex.
               </p>
             </div>
 
             <div className="app-feature-card">
-              <span className="feature-icon">🔍</span>
-              <h4 className="feature-title">Word Inference</h4>
+              <span className="feature-icon">🔌</span>
+              <h4 className="feature-title">Local MCP Server</h4>
               <p className="feature-description">
-                Long-press any word to get its meaning in the context of the
-                book you're reading.
+                Runs its own MCP server on your machine.
               </p>
             </div>
 
             <div className="app-feature-card">
-              <span className="feature-icon">⚙️</span>
-              <h4 className="feature-title">Customization</h4>
+              <span className="feature-icon">🌐</span>
+              <h4 className="feature-title">Languages</h4>
               <p className="feature-description">
-                Adjust font size with pinch gesture. Customize theme, font
-                style, colors, and voice models.
+                Python, Java, TypeScript, JavaScript and React.
               </p>
             </div>
 
             <div className="app-feature-card">
-              <span className="feature-icon">📌</span>
-              <h4 className="feature-title">Bookmarks</h4>
+              <span className="feature-icon">💻</span>
+              <h4 className="feature-title">Cross Platform</h4>
               <p className="feature-description">
-                Save your favorite sections and navigate easily. View your books
-                and shared books on home.
+                Beta available for macOS, Windows and Linux.
               </p>
             </div>
           </div>
 
           <div className="app-cta-section">
             <a
-              href="https://www.readmybook.online/"
+              href="https://dhiwakar1997.github.io/trussel-ide/"
               target="_blank"
               rel="noopener noreferrer"
               className="app-cta-button"
             >
-              Try ReadMyBook
+              Explore Trussel
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -263,50 +263,51 @@ const Home: React.FC = () => {
         <div className="experience-grid">
           <div className="experience-card">
             <div className="experience-header">
-              <h3>Software Engineer</h3>
+              <h3>Senior Software Engineer</h3>
               <span className="experience-company">Stryker</span>
-              <span className="experience-duration">July 2023 - Present</span>
+              <span className="experience-duration">June 2023 - Present</span>
             </div>
             <p className="experience-location">Gurugram, Haryana, India</p>
+            <p className="experience-description">
+              RAG assistant over internal project data, migration of a web ordering platform to Azure, automation with UiPath and reporting tools, and a .NET MAUI barcode scanner app. Rookie of the Year 2025.
+            </p>
             <div className="experience-roles">
               <div className="experience-role">
+                <span className="role-title">Senior Software Engineer</span>
+                <span className="role-duration">September 2026 - Present</span>
+              </div>
+              <div className="experience-role">
                 <span className="role-title">Software Engineer</span>
-                <span className="role-duration">June 2024 - Present</span>
+                <span className="role-duration">June 2024 - September 2026</span>
               </div>
               <div className="experience-role experience-role-intern">
-                <span className="role-title">Graduate Student Intern</span>
-                <span className="role-duration">July 2023 - June 2024</span>
+                <span className="role-title">Intern</span>
+                <span className="role-duration">June 2023 - June 2024</span>
               </div>
             </div>
           </div>
 
           <div className="experience-card">
             <div className="experience-header">
-              <h3>Data Engineer</h3>
+              <h3>Backend Engineer</h3>
               <span className="experience-company">Kissflow</span>
-              <span className="experience-duration">
-                April 2021 - April 2022
-              </span>
+              <span className="experience-duration">April 2021 - April 2022</span>
             </div>
             <p className="experience-location">Chennai, Tamil Nadu, India</p>
             <p className="experience-description">
-              Data pipeline development and ETL processes for business
-              intelligence and analytics.
+              Built the analytics platform backend end to end as a microservice, including the reporting module, plus a PySpark migration from MongoDB to Snowflake.
             </p>
           </div>
 
           <div className="experience-card">
             <div className="experience-header">
-              <h3>Full Stack Web Developer</h3>
+              <h3>Software Engineer</h3>
               <span className="experience-company">HCL Technologies</span>
-              <span className="experience-duration">
-                September 2019 - July 2020
-              </span>
+              <span className="experience-duration">September 2019 - July 2020</span>
             </div>
             <p className="experience-location">Chennai, Tamil Nadu, India</p>
             <p className="experience-description">
-              Full-stack web development using modern technologies and
-              frameworks.
+              Built an internal communication web app with Django.
             </p>
           </div>
         </div>

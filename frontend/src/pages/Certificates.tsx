@@ -4,7 +4,7 @@ import "./Certificates.css";
 interface Certificate {
   id: string;
   name: string;
-  filename: string;
+  filename?: string;
   category: string;
   description: string;
 }
@@ -13,6 +13,30 @@ const Certificates: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const certificates: Certificate[] = [
+    {
+      id: "13",
+      name: "Agentic AI",
+      category: "ai-ml",
+      description: "DeepLearning.AI, 2025",
+    },
+    {
+      id: "14",
+      name: "LLM Fine-Tuning",
+      category: "ai-ml",
+      description: "DeepLearning.AI, 2025",
+    },
+    {
+      id: "15",
+      name: "Machine Learning to Production",
+      category: "ai-ml",
+      description: "DeepLearning.AI, 2025",
+    },
+    {
+      id: "16",
+      name: "Retrieval Augmented Generation (RAG)",
+      category: "ai-ml",
+      description: "DeepLearning.AI, 2023",
+    },
     {
       id: "1",
       name: "Data Structures",
@@ -218,28 +242,32 @@ const Certificates: React.FC = () => {
                 </div>
               </div>
 
-              {/* Embedded PDF Viewer */}
-              <div className="pdf-viewer-container">
-                <iframe
-                  src={`/pdf/${certificate.filename}#toolbar=0&navpanes=0&scrollbar=0`}
-                  title={certificate.name}
-                  className="pdf-iframe"
-                  width="100%"
-                  height="400"
-                />
-              </div>
+              {certificate.filename && (
+                <>
+                  {/* Embedded PDF Viewer */}
+                  <div className="pdf-viewer-container">
+                    <iframe
+                      src={`/pdf/${certificate.filename}#toolbar=0&navpanes=0&scrollbar=0`}
+                      title={certificate.name}
+                      className="pdf-iframe"
+                      width="100%"
+                      height="400"
+                    />
+                  </div>
 
-              {/* Download Button Only */}
-              <div className="certificate-actions">
-                <a
-                  href={`/pdf/${certificate.filename}`}
-                  download
-                  className="download-btn"
-                >
-                  <span className="btn-icon">⬇️</span>
-                  Download PDF
-                </a>
-              </div>
+                  {/* Download Button Only */}
+                  <div className="certificate-actions">
+                    <a
+                      href={`/pdf/${certificate.filename}`}
+                      download
+                      className="download-btn"
+                    >
+                      <span className="btn-icon">⬇️</span>
+                      Download PDF
+                    </a>
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>
