@@ -56,7 +56,8 @@ const jobs = [
 
 const journey = [
   ["Sep 2026 – now", "Senior Software Engineer", "Stryker", "RAG assistant over internal project data, a web ordering platform moving to Azure, automation and a .NET MAUI barcode scanner app. Next up: Rep Ready."],
-  ["Jun 2023 – Sep 2026", "Intern, then Software Engineer", "Stryker", "Rookie of the Year 2025, Techathon winner, Ideathon 2nd runner-up and 3+ Spot Awards."],
+  ["Jun 2024 – Sep 2026", "Software Engineer", "Stryker", "Rookie of the Year 2025, Techathon winner, Ideathon 2nd runner-up and 3+ Spot Awards."],
+  ["Jun 2023 – Jun 2024", "Software Engineer Intern", "Stryker", "Where I started at Stryker, before converting to full-time."],
   ["2022 – 2024", "M.Tech, AI & ML", "VIT Vellore", "Computer Science, between Kissflow and Stryker."],
   ["Apr 2021 – Apr 2022", "Backend Engineer", "Kissflow", "Built the analytics platform backend and its reporting module. This is where low-level design clicked."],
   ["Sep 2019 – Jul 2020", "Software Engineer", "HCL Technologies", "Built an internal communication web app with Django."],
