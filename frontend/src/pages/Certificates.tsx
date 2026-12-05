@@ -8,6 +8,9 @@ interface Certificate {
   filename?: string;
   category: string;
   description: string;
+  instructor?: string;
+  covers?: string[];
+  link?: string;
 }
 
 const Certificates: React.FC = () => {
@@ -19,24 +22,50 @@ const Certificates: React.FC = () => {
       name: "Agentic AI",
       category: "ai-ml",
       description: "DeepLearning.AI, 2025",
+      instructor: "Andrew Ng",
+      covers: [
+        "Reflection, tool use, planning and multi-agent patterns",
+        "Evals and error analysis for agent workflows",
+        "Building agents in Python, without relying on a framework",
+      ],
+      link: "https://www.deeplearning.ai/courses/agentic-ai",
     },
     {
       id: "14",
       name: "LLM Fine-Tuning",
       category: "ai-ml",
       description: "DeepLearning.AI, 2025",
+      covers: [
+        "Where post-training fits in the LLM lifecycle",
+        "Supervised fine-tuning and reinforcement learning",
+        "Preparing good training data",
+      ],
     },
     {
       id: "15",
       name: "Machine Learning to Production",
       category: "ai-ml",
       description: "DeepLearning.AI, 2025",
+      instructor: "Andrew Ng",
+      covers: [
+        "Project scoping and data needs",
+        "Model baselines and modelling strategy",
+        "Deployment patterns and handling concept drift",
+      ],
+      link: "https://www.deeplearning.ai/courses/machine-learning-in-production",
     },
     {
       id: "16",
       name: "Retrieval Augmented Generation (RAG)",
       category: "ai-ml",
       description: "DeepLearning.AI, 2023",
+      instructor: "Zain Hasan",
+      covers: [
+        "Keyword and semantic search, Reciprocal Rank Fusion",
+        "Vector databases, chunking and reranking",
+        "Evaluating and running RAG in production",
+      ],
+      link: "https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag",
     },
     {
       id: "1",
@@ -201,20 +230,27 @@ const Certificates: React.FC = () => {
 
         <div className="pf-certs">
           {filteredCertificates.map((certificate) => (
-            <article key={certificate.id} className="pf-card">
+            <article key={certificate.id} className="pf-card pf-cert">
               <div className="pf-label">
                 {categoryName(certificate.category)}
               </div>
               <h3>{certificate.name}</h3>
               <p>{certificate.description}</p>
 
-              {certificate.filename && (
+              {certificate.filename ? (
                 <>
-                  <iframe
-                    src={`/pdf/${certificate.filename}#toolbar=0&navpanes=0&scrollbar=0`}
-                    title={certificate.name}
-                    className="pf-pdf"
-                  />
+                  <a
+                    href={`/pdf/${certificate.filename}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pf-cert-body pf-preview"
+                  >
+                    <img
+                      src={`/pdf/thumbs/${certificate.filename.replace(".pdf", ".jpg")}`}
+                      alt={`${certificate.name}, preview`}
+                      loading="lazy"
+                    />
+                  </a>
                   <a
                     href={`/pdf/${certificate.filename}`}
                     download
@@ -222,6 +258,32 @@ const Certificates: React.FC = () => {
                   >
                     Download PDF
                   </a>
+                </>
+              ) : (
+                <>
+                  <div className="pf-cert-body pf-covers">
+                    <strong>What the course covers</strong>
+                    <ul>
+                      {certificate.covers?.map((topic) => (
+                        <li key={topic}>{topic}</li>
+                      ))}
+                    </ul>
+                    {certificate.instructor && (
+                      <div className="pf-mono">
+                        Instructor: {certificate.instructor}
+                      </div>
+                    )}
+                  </div>
+                  {certificate.link && (
+                    <a
+                      href={certificate.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pf-btn"
+                    >
+                      Course page
+                    </a>
+                  )}
                 </>
               )}
             </article>
