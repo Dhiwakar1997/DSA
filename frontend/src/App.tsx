@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -11,6 +11,18 @@ import Achievements from "./pages/Achievements";
 import About from "./pages/About";
 import { ThemeProvider } from "./context/ThemeContext";
 import { wakeUpBackend } from "./services/backendApi";
+import "./theme.css";
+
+// Scrolls to the section named in the URL, or to the top of a new page
+function ScrollToHash() {
+  const location = useLocation();
+  useEffect(() => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
 
 function App() {
   // Wake up backend server when app loads
@@ -22,6 +34,7 @@ function App() {
     <Router>
       <ThemeProvider>
         <div className="App">
+          <ScrollToHash />
           <Navbar />
           <main className="main-content">
             <Routes>

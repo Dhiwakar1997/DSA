@@ -62,11 +62,11 @@ const Projects: React.FC = () => {
           fontSize: "1rem",
         }}
       >
-        Products I've built, and data structure visualizations.
+        Personal projects and data structure visualizations.
       </p>
 
       <div style={{ marginBottom: "2.5rem" }}>
-        <h2 className="page-title">Products</h2>
+        <h2 className="page-title">Personal projects</h2>
         <div className="projects-grid">
           <a
             href="https://dhiwakar1997.github.io/trussel-ide/"
