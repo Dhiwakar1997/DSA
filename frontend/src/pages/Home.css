@@ -1,0 +1,82 @@
+.pf { color: var(--ink); line-height: 1.65; }
+.pf-wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.pf h1, .pf h2, .pf h3, .pf-ticket strong, .pf-drawer button { font-family: "Space Grotesk", sans-serif; }
+.pf h2 { font-size: 40px; line-height: 1.1; margin: 10px 0 32px; }
+.pf h3 { font-size: 22px; line-height: 1.25; }
+.pf a { color: var(--teal); }
+.pf-label { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.pf-mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+.pf-hand { font-family: "Caveat", cursive; font-size: 24px; color: var(--teal); }
+.pf-right { text-align: right; }
+.pf-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.pf section[id], .pf footer { scroll-margin-top: 90px; }
+.pf-section { padding-top: 80px; padding-bottom: 80px; }
+.pf-flush { padding-top: 0; }
+
+.pf a.pf-btn, .pf button.pf-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--mark); font: 600 16px "Inter", sans-serif; text-decoration: none; cursor: pointer; }
+.pf a.pf-btn-solid { background: var(--ink); color: #fff; }
+.pf button.pf-btn-mark { background: var(--mark); }
+
+.pf-hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.pf-hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.pf-hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; }
+.pf-hero-text p { font-size: 18px; max-width: 600px; }
+.pf-hero-side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px; }
+.pf-photo { background: #fff; border: 2px solid var(--ink); padding: 14px 14px 18px; box-shadow: 8px 8px 0 #0f766e; transform: rotate(2deg); text-align: center; }
+.pf-photo img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: center top; }
+.pf-photo .pf-hand { color: var(--ink); margin-top: 8px; line-height: 1.2; }
+.pf-ticket { background: var(--mark); border: 2px dashed var(--ink); border-radius: 14px; padding: 18px 22px; transform: rotate(-2deg); }
+.pf-ticket strong { display: block; font-size: 24px; }
+
+.pf-system { background: var(--ink); color: var(--paper); padding: 56px 0; }
+.pf-system h2 { color: #fff; }
+.pf-system .pf-label { color: var(--mark); }
+.pf-diagram { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.pf-visitor { font-family: "JetBrains Mono", monospace; font-size: 13px; border: 2px dashed var(--paper); border-radius: 12px; padding: 20px; }
+.pf-arrow { color: var(--mark); font-size: 28px; }
+.pf-stack { display: flex; flex-direction: column; gap: 12px; }
+.pf-node { min-height: 64px; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--mark); background: var(--ink); color: var(--paper); font: 13px "JetBrains Mono", monospace; cursor: pointer; }
+.pf-node strong { display: block; font-size: 14px; }
+.pf-node[aria-pressed="true"] { background: var(--mark); color: var(--ink); }
+.pf-detail { margin-top: 28px; border: 1px solid #4a5878; border-radius: 12px; padding: 20px; font: 14px/1.7 "JetBrains Mono", monospace; }
+.pf-detail span { color: var(--mark); }
+
+.pf-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pf-tint { background: var(--tint); }
+.pf h3.pf-big { font-size: 34px; }
+.pf-grid { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+.pf-grid > * { flex: 1 1 300px; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-tags span { font: 12px "JetBrains Mono", monospace; padding: 5px 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); }
+
+.pf-trussel { flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 32px; }
+.pf-trussel > div:first-child { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pf-trussel h3 { font-size: 28px; }
+.pf-trussel ul { padding-left: 20px; line-height: 1.8; }
+.pf-flow { flex: 1 1 260px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: var(--tint); border: 2px solid var(--ink); border-radius: 12px; padding: 20px; font: 13px "JetBrains Mono", monospace; }
+.pf-flow span { background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px; }
+.pf-flow span.pf-flow-mark { background: var(--mark); }
+.pf-flow i { text-align: center; font-style: normal; }
+
+.pf-journey { background: var(--tint); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 80px 0; }
+.pf-commit { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 2px solid var(--ink); }
+.pf-date { flex: 0 0 200px; color: var(--teal); }
+.pf-commit > div:last-child { flex: 1 1 280px; }
+.pf-commit h3 span { font-weight: 500; }
+
+.pf-drawer { background: #fff; border: 2px solid var(--ink); border-radius: 12px; margin-bottom: 12px; }
+.pf-drawer button { width: 100%; min-height: 56px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; background: transparent; border: 0; color: var(--ink); font-size: 19px; font-weight: 600; cursor: pointer; }
+.pf-drawer .pf-tags { padding: 0 20px 20px; }
+
+.pf-off { background: var(--mark); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 80px 0; }
+.pf-off .pf-label, .pf-more a { color: var(--ink) !important; }
+.pf-more { margin-top: 24px; font-weight: 600; }
+.pf-hobby { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; }
+.pf-hobby strong { font: 700 34px "Caveat", cursive; }
+
+.pf-terminal { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 24px; margin-bottom: 40px; font: 14px "JetBrains Mono", monospace; }
+.pf-prompt { color: var(--mark); margin-bottom: 14px; }
+.pf-terminal button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--mark); background: transparent; color: var(--paper); font: 13px "JetBrains Mono", monospace; cursor: pointer; }
+.pf-output { margin-top: 16px; line-height: 1.7; white-space: pre-line; }
+.pf-email { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; margin: 24px 0; }
+.pf-email span { font: 700 20px "JetBrains Mono", monospace; overflow-wrap: anywhere; user-select: all; }

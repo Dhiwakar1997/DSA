@@ -1,351 +1,373 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import "./Home.css";
+
+const EMAIL = "iamdhiwakar@gmail.com";
+const GITHUB = "https://github.com/Dhiwakar1997";
+const LINKEDIN = "https://www.linkedin.com/in/dhiwakar-nagarajan/";
+const TRUSSEL = "https://dhiwakar1997.github.io/trussel-ide/";
+
+const nodes = {
+  me: {
+    title: "Dhiwakar",
+    sub: "the gateway",
+    text: "Senior Software Engineer at Stryker. GenAI, Python backends, and designing before building.",
+  },
+  stryker: {
+    title: "Stryker",
+    sub: "day job",
+    text: "Day job. Next up: Rep Ready, an AI-powered application for medical reps. Also a RAG assistant, an Azure migration and automation.",
+  },
+  trussel: {
+    title: "Trussel",
+    sub: "side project",
+    text: "Personal side project. Design-first IDE forked from VS Code. Beta for macOS, Windows and Linux.",
+  },
+  rmb: {
+    title: "ReadMyBook",
+    sub: "concluded",
+    text: "Proof of concept, 2025 to April 2026. RAG, LangGraph and offline text-to-speech.",
+  },
+  earlier: {
+    title: "Earlier",
+    sub: "HCL, Kissflow",
+    text: "HCL Technologies (Django), then Kissflow (analytics backend and reporting).",
+  },
+};
+type NodeKey = keyof typeof nodes;
+
+const jobs = [
+  {
+    title: "Web ordering on Azure",
+    text: "Moving a web ordering platform from on-premises to Azure.",
+    tags: ["Azure", "Redis", "Blob Storage"],
+  },
+  {
+    title: "RAG assistant",
+    text: "Search and question answering over internal project data.",
+    tags: ["RAG", "Azure DevOps", "SharePoint"],
+  },
+  {
+    title: "Automation & mobile",
+    text: "UiPath automation, reporting tools and a .NET MAUI barcode scanner app.",
+    tags: ["UiPath", ".NET MAUI"],
+  },
+];
+
+const journey = [
+  ["Sep 2026 – now", "Senior Software Engineer", "Stryker", "RAG assistant over internal project data, a web ordering platform moving to Azure, automation and a .NET MAUI barcode scanner app. Next up: Rep Ready."],
+  ["Jun 2023 – Sep 2026", "Intern, then Software Engineer", "Stryker", "Rookie of the Year 2025, Techathon winner, Ideathon 2nd runner-up and 3+ Spot Awards."],
+  ["2022 – 2024", "M.Tech, AI & ML", "VIT Vellore", "Computer Science, between Kissflow and Stryker."],
+  ["Apr 2021 – Apr 2022", "Backend Engineer", "Kissflow", "Built the analytics platform backend and its reporting module. This is where low-level design clicked."],
+  ["Sep 2019 – Jul 2020", "Software Engineer", "HCL Technologies", "Built an internal communication web app with Django."],
+  ["2015 – 2019", "B.E., Electrical and Electronics", "R.M.D Engineering College", "Chennai."],
+];
+
+const skills = [
+  ["GenAI & LLM", ["RAG", "Agentic workflows", "MCP servers", "LangChain", "LangGraph", "Reranking", "RAG evaluation", "LLM fine-tuning"]],
+  ["Backend", ["Python", "FastAPI", "Flask", "Django", "TypeScript", "C# / .NET"]],
+  ["Data & ML", ["MongoDB", "Neo4j", "PostgreSQL", "Snowflake", "PySpark", "PyTorch", "scikit-learn"]],
+  ["Cloud & DevOps", ["Azure", "Docker", "Kubernetes", "Jenkins", "Git", "CI/CD"]],
+  ["Frontend & automation", ["React", "UiPath", "Power Platform", "Selenium"]],
+] as const;
+
+const commands = {
+  whoami: "Dhiwakar Nagarajan, Senior Software Engineer",
+  awards: "Rookie of the Year 2025\nTechathon winner\nIdeathon 2nd runner-up\n3+ Spot Awards",
+  now: "Senior Software Engineer at Stryker\nNext at work: Rep Ready\nSide project: Trussel (beta)",
+};
+type Command = keyof typeof commands;
+
+const Tags: React.FC<{ items: readonly string[] }> = ({ items }) => (
+  <div className="pf-tags">
+    {items.map((item) => (
+      <span key={item}>{item}</span>
+    ))}
+  </div>
+);
 
 const Home: React.FC = () => {
+  const [node, setNode] = useState<NodeKey>("me");
+  const [open, setOpen] = useState<string[]>([skills[0][0]]);
+  const [command, setCommand] = useState<Command>("whoami");
+  const [copyLabel, setCopyLabel] = useState("Copy address");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopyLabel("Copied");
+    } catch {
+      setCopyLabel("Select the address to copy");
+    }
+  };
+
+  const toggle = (name: string) =>
+    setOpen((current) =>
+      current.includes(name)
+        ? current.filter((n) => n !== name)
+        : [...current, name]
+    );
+
+  const nodeButton = (key: NodeKey) => (
+    <button
+      type="button"
+      className="pf-node"
+      aria-pressed={node === key}
+      onClick={() => setNode(key)}
+    >
+      <strong>{nodes[key].title}</strong>
+      {nodes[key].sub}
+    </button>
+  );
+  const arrow = (
+    <span className="pf-arrow" aria-hidden="true">
+      →
+    </span>
+  );
+
   return (
-    <div className="hero">
-      <div className="hero-header">
-        <div className="hero-avatar">
-          <img src="/img/myImage.jpeg" alt="Dhiwakar" />
-        </div>
-        <div className="hero-text">
-          <h1 className="hero-name">Dhiwakar Nagarajan</h1>
-          <p className="hero-subtitle">
-            Software Engineer | AI/ML Enthusiast | Data Structures & Algorithms
+    <div className="pf">
+      <header className="pf-wrap pf-hero">
+        <div className="pf-hero-text">
+          <div className="pf-label">Senior Software Engineer · Chennai / Gurgaon</div>
+          <h1>
+            I draw the blueprint
+            <br />
+            before the code.
+          </h1>
+          <p>
+            I'm a Senior Software Engineer at Stryker with 5+ years across Python
+            backends, data engineering and automation. I build GenAI systems at
+            work, and developer tools on my own time.
           </p>
+          <div className="pf-row">
+            <Link className="pf-btn pf-btn-solid" to="/#work">
+              See my work
+            </Link>
+            <Link className="pf-btn" to="/#contact">
+              Contact me
+            </Link>
+          </div>
+          <div className="pf-mono">
+            Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <div className="pf-hand">psst — there's a little terminal at the bottom ↓</div>
         </div>
-      </div>
-      <p className="hero-description">
-        Passionate Software Engineer with expertise in AI, Machine Learning, and
-        Data Engineering. Experienced in Python development, C# .Net
-        Development, and full-stack web development.
-      </p>
-
-      <div className="hero-buttons">
-        <a
-          href="https://www.readmybook.online/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary"
-        >
-          📖 Try ReadMyBook
-        </a>
-        <a
-          href="https://github.com/Dhiwakar1997"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-secondary"
-        >
-          <svg
-            className="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M12 2C6.477 2 2 6.484 2 12.021c0 4.424 2.865 8.176 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.461-1.11-1.461-.908-.62.069-.608.069-.608 1.004.071 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.833.091-.647.35-1.088.636-1.339-2.221-.253-4.555-1.114-4.555-4.957 0-1.095.39-1.99 1.029-2.691-.103-.253-.446-1.27.098-2.646 0 0 .84-.27 2.75 1.027A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.297 2.748-1.027 2.748-1.027.546 1.376.202 2.393.1 2.646.64.7 1.028 1.596 1.028 2.69 0 3.852-2.337 4.701-4.566 4.95.359.31.678.921.678 1.856 0 1.339-.012 2.419-.012 2.749 0 .268.18.58.688.481A10.026 10.026 0 0 0 22 12.021C22 6.484 17.523 2 12 2z"
-            />
-          </svg>
-          GitHub
-        </a>
-        <a
-          href="https://www.linkedin.com/in/dhiwakar-nagarajan-a41609109/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-secondary"
-        >
-          <svg
-            className="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M4.984 3.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5zM3 9h4v12H3V9zm7 0h3.838v1.64h.054c.534-.956 1.84-1.964 3.79-1.964 4.054 0 4.318 2.67 4.318 6.145V21h-4v-5.334c0-1.272-.023-2.908-1.772-2.908-1.774 0-2.046 1.387-2.046 2.816V21h-4V9z"
-            />
-          </svg>
-          LinkedIn
-        </a>
-      </div>
-
-      <div className="page-container" style={{ marginTop: "60px" }}>
-        <h2 className="page-title">Skills & Expertise</h2>
-        <div className="skills-grid">
-          <div className="skill-category">
-            <h3>Programming Languages</h3>
-            <div className="skill-tags">
-              <span className="skill-tag">Python</span>
-              <span className="skill-tag">JavaScript</span>
-              <span className="skill-tag">C#</span>
-              <span className="skill-tag">SQL</span>
-              <span className="skill-tag">C</span>
-              <span className="skill-tag">C++</span>
-              <span className="skill-tag">HTML</span>
-              <span className="skill-tag">CSS</span>
-              <span className="skill-tag">SQL</span>
-            </div>
+        <div className="pf-hero-side">
+          <div className="pf-hand pf-right">Rookie of the Year 2025 ↘</div>
+          <div className="pf-photo">
+            <img src="/img/myImage.jpeg" alt="Dhiwakar Nagarajan" />
+            <div className="pf-hand">Dhiwakar, Senior Software Engineer @ Stryker</div>
           </div>
-
-          <div className="skill-category">
-            <h3>AI & Machine Learning</h3>
-            <div className="skill-tags">
-              <span className="skill-tag">Machine Learning</span>
-              <span className="skill-tag">Deep Learning</span>
-              <span className="skill-tag">Computer Vision</span>
-              <span className="skill-tag">NLP</span>
-            </div>
-          </div>
-
-          <div className="skill-category">
-            <h3>Technologies</h3>
-            <div className="skill-tags">
-              <span className="skill-tag">Flask</span>
-              <span className="skill-tag">.Net MAUI</span>
-              <span className="skill-tag">React</span>
-              <span className="skill-tag">Node.js</span>
-              <span className="skill-tag">Docker</span>
-              <span className="skill-tag">Git</span>
-              <span className="skill-tag">Kubernetes</span>
-              <span className="skill-tag">Azure</span>
-              <span className="skill-tag">UiPath</span>
-            </div>
+          <div className="pf-ticket">
+            <div className="pf-mono">M.TECH · 2022–2024</div>
+            <strong>VIT Vellore</strong>
+            <div className="pf-mono">Computer Science, AI &amp; ML</div>
           </div>
         </div>
+      </header>
 
-        {/* ReadMyBook Featured Project */}
-        <div className="featured-project-section">
-          <span className="featured-badge">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-            </svg>
-            Featured Project
-          </span>
-
-          <div className="app-showcase-header">
-            <div className="app-icon-container">
-              <span className="app-icon">📖</span>
+      <section className="pf-system">
+        <div className="pf-wrap">
+          <div className="pf-label">Live system · click a box</div>
+          <h2>My career, drawn as architecture.</h2>
+          <div className="pf-diagram">
+            <div className="pf-visitor">you, the visitor</div>
+            {arrow}
+            {nodeButton("me")}
+            {arrow}
+            <div className="pf-stack">
+              {nodeButton("stryker")}
+              {nodeButton("trussel")}
+              {nodeButton("rmb")}
             </div>
-            <div className="app-info">
-              <h3 className="app-title">ReadMyBook</h3>
-              <p className="app-tagline">
-                Your intelligent PDF companion — Read, Listen &amp; Learn
-              </p>
-              <p className="app-description">
-                A mobile PDF reader app that transforms how you interact with
-                books. Listen to any PDF with on-device TTS (completely free),
-                understand words in context, and ask questions to an AI chatbot
-                powered by RAG technology.
-              </p>
-            </div>
+            {arrow}
+            {nodeButton("earlier")}
           </div>
-
-          <div className="app-features-grid">
-            <div className="app-feature-card">
-              <span className="feature-icon">🎧</span>
-              <h4 className="feature-title">Audio Book</h4>
-              <p className="feature-description">
-                On-device TTS models for free audiobook experience. Control
-                playback speed and touch to play.
-              </p>
-            </div>
-
-            <div className="app-feature-card">
-              <span className="feature-icon">📖</span>
-              <h4 className="feature-title">Dual Reading Views</h4>
-              <p className="feature-description">
-                Classic PDF viewer or Modern infinite scroll view with TTS
-                integration and seamless reading.
-              </p>
-            </div>
-
-            <div className="app-feature-card">
-              <span className="feature-icon">🤖</span>
-              <h4 className="feature-title">AI Chat</h4>
-              <p className="feature-description">
-                RAG-powered chatbot to ask questions about your book content and
-                get intelligent answers.
-              </p>
-            </div>
-
-            <div className="app-feature-card">
-              <span className="feature-icon">🔍</span>
-              <h4 className="feature-title">Word Inference</h4>
-              <p className="feature-description">
-                Long-press any word to get its meaning in the context of the
-                book you're reading.
-              </p>
-            </div>
-
-            <div className="app-feature-card">
-              <span className="feature-icon">⚙️</span>
-              <h4 className="feature-title">Customization</h4>
-              <p className="feature-description">
-                Adjust font size with pinch gesture. Customize theme, font
-                style, colors, and voice models.
-              </p>
-            </div>
-
-            <div className="app-feature-card">
-              <span className="feature-icon">📌</span>
-              <h4 className="feature-title">Bookmarks</h4>
-              <p className="feature-description">
-                Save your favorite sections and navigate easily. View your books
-                and shared books on home.
-              </p>
-            </div>
+          <div className="pf-detail" aria-live="polite">
+            <span>{nodes[node].title.toLowerCase()}</span>
+            <br />
+            {nodes[node].text}
           </div>
+        </div>
+      </section>
 
-          <div className="app-cta-section">
-            <a
-              href="https://www.readmybook.online/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="app-cta-button"
-            >
-              Try ReadMyBook
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+      <section id="work" className="pf-wrap pf-section">
+        <div className="pf-label">Professional work</div>
+        <h2>What I do at Stryker.</h2>
+        <div className="pf-card pf-tint">
+          <div className="pf-label">At Stryker · upcoming</div>
+          <h3 className="pf-big">Rep Ready</h3>
+          <p>
+            An AI-powered application to help medical reps. Reps will be able to
+            chat with AI and get more information about Stryker products.
+          </p>
+          <Tags items={["AI assistant", "Product knowledge", "Medical reps"]} />
+        </div>
+        <div className="pf-grid">
+          {jobs.map((job) => (
+            <div className="pf-card" key={job.title}>
+              <div className="pf-label">At Stryker</div>
+              <h3>{job.title}</h3>
+              <p>{job.text}</p>
+              <Tags items={job.tags} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" className="pf-wrap pf-section pf-flush">
+        <div className="pf-label">Outside work</div>
+        <h2>Personal projects.</h2>
+        <div className="pf-card pf-trussel">
+          <div>
+            <div className="pf-label">Personal project · beta</div>
+            <h3>Trussel</h3>
+            <p>
+              An IDE forked from VS Code. It reads a whole repository into a graph
+              of modules, classes and calls, lays it out as an architecture, and
+              hands that graph to Eda, Claude Code and Codex.
+            </p>
+            <ul>
+              <li>Design the change in the architecture view before agents build it</li>
+              <li>Runs its own local MCP server</li>
+              <li>Python, Java, TypeScript, JavaScript and React</li>
+              <li>Beta for macOS, Windows and Linux</li>
+            </ul>
+            <Tags items={["TypeScript", "Electron", "MCP", "CLDK"]} />
+            <a className="pf-btn" href={TRUSSEL} target="_blank" rel="noopener noreferrer">
+              Explore Trussel
             </a>
           </div>
+          <div className="pf-flow">
+            <span>repository</span>
+            <i aria-hidden="true">↓</i>
+            <span>architecture graph</span>
+            <i aria-hidden="true">↓</i>
+            <span className="pf-flow-mark">your design</span>
+            <i aria-hidden="true">↓</i>
+            <span>agents implement</span>
+          </div>
         </div>
-      </div>
-
-      <div className="page-container" style={{ marginTop: "40px" }}>
-        <h2 className="page-title">Data Structures</h2>
-        <div className="projects-grid home-data-structures">
-          <Link to="/linkedlist" className="project-card clickable-card">
-            <h3>🔗 Doubly Linked List</h3>
+        <div className="pf-grid">
+          <div className="pf-card">
+            <div className="pf-label">2025 – April 2026</div>
+            <h3>ReadMyBook</h3>
             <p>
-              Interactive linked list with basic operations and visualization.
+              A proof-of-concept mobile PDF reader: any document becomes an
+              audiobook, with a RAG chat over the book. It taught me RAG in depth,
+              LangGraph and state setup.
             </p>
-            <span className="project-link">Try Demo →</span>
-          </Link>
-
-          <Link to="/bst" className="project-card clickable-card">
-            <h3>🌳 Binary Search Tree</h3>
-            <p>BST operations and traversals visualization.</p>
-            <span className="project-link">Try Demo →</span>
-          </Link>
-
-          <div className="project-card clickable-card coming-soon">
-            <h3>🔍 Sorting Algorithms</h3>
-            <p>Visualize and compare sorting algorithms.</p>
-            <span className="project-link">Coming Soon</span>
+            <Tags items={["RAG", "LangGraph", "Hybrid retrieval", "Offline TTS"]} />
           </div>
-
-          <div className="project-card clickable-card coming-soon">
-            <h3>📊 Graph Algorithms</h3>
-            <p>Pathfinding and traversal in graphs.</p>
-            <span className="project-link">Coming Soon</span>
-          </div>
-
-          <div className="project-card clickable-card coming-soon">
-            <h3>🏔️ Heap</h3>
-            <p>Priority queue with heap operations.</p>
-            <span className="project-link">Coming Soon</span>
-          </div>
-
-          <div className="project-card clickable-card coming-soon">
-            <h3>🗂️ Hash Table</h3>
-            <p>Hashing and collision resolution strategies.</p>
-            <span className="project-link">Coming Soon</span>
+          <div className="pf-card">
+            <div className="pf-label">Playground</div>
+            <h3>DSA visualizers</h3>
+            <p>
+              Interactive doubly linked list and binary search tree, with a React
+              front end and a Python Flask backend.
+            </p>
+            <Tags items={["React", "TypeScript", "Flask"]} />
+            <div className="pf-row">
+              <Link to="/linkedlist">Linked list demo</Link>
+              <Link to="/bst">Tree demo</Link>
+              <Link to="/projects">All projects</Link>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="page-container" style={{ marginTop: "40px" }}>
-        <h2 className="page-title">Work Experience</h2>
-        <div className="experience-grid">
-          <div className="experience-card">
-            <div className="experience-header">
-              <h3>Software Engineer</h3>
-              <span className="experience-company">Stryker</span>
-              <span className="experience-duration">July 2023 - Present</span>
-            </div>
-            <p className="experience-location">Gurugram, Haryana, India</p>
-            <div className="experience-roles">
-              <div className="experience-role">
-                <span className="role-title">Software Engineer</span>
-                <span className="role-duration">June 2024 - Present</span>
-              </div>
-              <div className="experience-role experience-role-intern">
-                <span className="role-title">Graduate Student Intern</span>
-                <span className="role-duration">July 2023 - June 2024</span>
+      <section id="journey" className="pf-journey">
+        <div className="pf-wrap">
+          <div className="pf-label">Journey · newest first</div>
+          <h2>How I got here.</h2>
+          {journey.map(([date, role, where, text]) => (
+            <div className="pf-commit" key={date}>
+              <div className="pf-mono pf-date">{date}</div>
+              <div>
+                <h3>
+                  {role} <span>@ {where}</span>
+                </h3>
+                <p>{text}</p>
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="experience-card">
-            <div className="experience-header">
-              <h3>Data Engineer</h3>
-              <span className="experience-company">Kissflow</span>
-              <span className="experience-duration">
-                April 2021 - April 2022
-              </span>
-            </div>
-            <p className="experience-location">Chennai, Tamil Nadu, India</p>
-            <p className="experience-description">
-              Data pipeline development and ETL processes for business
-              intelligence and analytics.
-            </p>
+      <section id="skills" className="pf-wrap pf-section">
+        <div className="pf-label">Skills · open a drawer</div>
+        <h2>What's in my toolbox.</h2>
+        {skills.map(([name, items]) => (
+          <div className="pf-drawer" key={name}>
+            <button type="button" aria-expanded={open.includes(name)} onClick={() => toggle(name)}>
+              <span>{name}</span>
+              <span aria-hidden="true">{open.includes(name) ? "−" : "+"}</span>
+            </button>
+            {open.includes(name) && <Tags items={items} />}
           </div>
+        ))}
+      </section>
 
-          <div className="experience-card">
-            <div className="experience-header">
-              <h3>Full Stack Web Developer</h3>
-              <span className="experience-company">HCL Technologies</span>
-              <span className="experience-duration">
-                September 2019 - July 2020
-              </span>
+      <section id="offduty" className="pf-off">
+        <div className="pf-wrap">
+          <div className="pf-label">Off duty</div>
+          <h2>When the laptop closes, the singing starts.</h2>
+          <div className="pf-grid">
+            <div className="pf-hobby">
+              <strong>Singing</strong>
+              <p>I love to sing and express myself through music.</p>
             </div>
-            <p className="experience-location">Chennai, Tamil Nadu, India</p>
-            <p className="experience-description">
-              Full-stack web development using modern technologies and
-              frameworks.
-            </p>
+            <div className="pf-hobby">
+              <strong>Tamil poems</strong>
+              <p>I write poems in Tamil that capture emotions and stories.</p>
+            </div>
+            <div className="pf-hobby">
+              <strong>Badminton</strong>
+              <p>For fun and fitness, with long walks to clear my head.</p>
+            </div>
+          </div>
+          <p className="pf-more">
+            <Link to="/about">More about me</Link>
+          </p>
+        </div>
+      </section>
+
+      <footer id="contact" className="pf-wrap pf-section">
+        <div className="pf-terminal">
+          <div className="pf-prompt">dhiwakar@portfolio : run a command</div>
+          <div className="pf-row">
+            {(Object.keys(commands) as Command[]).map((name) => (
+              <button type="button" key={name} onClick={() => setCommand(name)}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <div className="pf-output" aria-live="polite">
+            {`> ${command}\n${commands[command]}`}
           </div>
         </div>
-      </div>
-
-      <div className="page-container" style={{ marginTop: "40px" }}>
-        <h2 className="page-title">Education</h2>
-        <div className="education-grid">
-          <div className="education-card">
-            <div className="education-header">
-              <h3>Master of Technology - MTech</h3>
-              <span className="education-institution">
-                Vellore Institute of Technology
-              </span>
-              <span className="education-duration">
-                September 2022 - September 2024
-              </span>
-            </div>
-            <p className="education-specialization">
-              Computer Science - Artificial Intelligence & Machine Learning
-            </p>
-            <p className="education-location">Vellore, Tamil Nadu, India</p>
-          </div>
-
-          <div className="education-card">
-            <div className="education-header">
-              <h3>Bachelor of Engineering - BE</h3>
-              <span className="education-institution">
-                R.M.D Engineering College
-              </span>
-              <span className="education-duration">2015 - 2019</span>
-            </div>
-            <p className="education-specialization">
-              Electrical and Electronics Engineering
-            </p>
-            <p className="education-location">Chennai, Tamil Nadu, India</p>
-          </div>
+        <div className="pf-label">Contact</div>
+        <h2>Let's talk.</h2>
+        <p>Questions about GenAI systems, backend design or Trussel are welcome.</p>
+        <div className="pf-card pf-email">
+          <span>{EMAIL}</span>
+          <button type="button" className="pf-btn pf-btn-mark" onClick={copyEmail}>
+            {copyLabel}
+          </button>
+          <a className="pf-btn pf-btn-solid" href={`mailto:${EMAIL}`}>
+            Email me
+          </a>
         </div>
-      </div>
+        <div className="pf-row">
+          <a className="pf-btn" href={GITHUB} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="pf-btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </div>
+      </footer>
     </div>
   );
 };

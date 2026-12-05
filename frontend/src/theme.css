@@ -1,0 +1,50 @@
+/* Paper-and-ink theme shared by every page */
+:root, :root[data-theme="light"] {
+  --ink: #14213d;
+  --paper: #f6f4ee;
+  --teal: #0b615a;
+  --tint: #e3f1ef;
+  --mark: #f2a63b;
+  --bg: transparent;
+  --bg-primary: transparent;
+  --surface: #ffffff;
+  --surface-muted: #e3f1ef;
+  --text-strong: #14213d;
+  --text-primary: #14213d;
+  --text-secondary: #3b4763;
+  --purple-400: #0f766e;
+  --purple-500: #0f766e;
+  --purple-600: #0b615a;
+  --purple-700: #084a45;
+  --violet-400: #0f766e;
+  --card-bg: #ffffff;
+  --card-border: #14213d;
+  --card-shadow: 6px 6px 0 #14213d;
+  --card-shadow-hover: 8px 8px 0 #14213d;
+  --card-title: #14213d;
+  --link: #0b615a;
+  --link-hover: #14213d;
+}
+
+:root .App {
+  background-color: var(--paper);
+  background-image: linear-gradient(#e4e0d4 1px, transparent 1px),
+    linear-gradient(90deg, #e4e0d4 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "Inter", -apple-system, sans-serif;
+}
+
+:root .App .main-content { padding-top: 0; }
+
+:root .App .page-title {
+  font-family: "Space Grotesk", sans-serif;
+  background: none;
+  color: var(--ink);
+  text-shadow: none;
+  -webkit-text-fill-color: var(--ink);
+}
+
+:root .App .page-container {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}

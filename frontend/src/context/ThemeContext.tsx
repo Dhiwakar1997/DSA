@@ -16,12 +16,9 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+// The site uses a single light design
 function getPreferredTheme(): ThemeMode {
-  if (typeof window === "undefined") return "dark";
-  const stored = window.localStorage.getItem("theme-mode") as ThemeMode | null;
-  if (stored === "light" || stored === "dark") return stored;
-  // Default to dark theme instead of light
-  return "dark";
+  return "light";
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -33,24 +30,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     document.documentElement.setAttribute("data-theme", theme);
     window.localStorage.setItem("theme-mode", theme);
   }, [theme]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const listener = (e: MediaQueryListEvent) => {
-      const stored = window.localStorage.getItem("theme-mode");
-      if (!stored) {
-        // Default to dark theme instead of following system preference
-        setTheme("dark");
-      }
-    };
-    if (media.addEventListener) media.addEventListener("change", listener);
-    else media.addListener(listener);
-    return () => {
-      if (media.removeEventListener)
-        media.removeEventListener("change", listener);
-      else media.removeListener(listener);
-    };
-  }, []);
 
   const value = useMemo(
     () => ({
